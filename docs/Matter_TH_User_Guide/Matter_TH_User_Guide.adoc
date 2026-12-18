@@ -1821,6 +1821,15 @@ For *commissioning* test cases under NFC pairing modes, the `qr-code` field in `
 +
 For *non-commissioning* test cases (e.g., `TC_DD_1_5`), `qr-code` is a legitimate test input and must be preserved. It is passed to the test as-is and is not stripped.
 
+.. Discovering the parameters a test case accepts:
++
+`GET /api/v1/test_collections` returns, for each test case, a `parameters` list with the `name`, `default` and `type` of each parameter the test accepts (`default` and `type` are `null` when unknown).
++
+* *YAML tests*: the entries of the test's `config`. Each name is a key to set in `test_parameters`, with the default and the type declared in the YAML.
+* *Python tests*: the parameters the test script reads (e.g. `self.user_params.get("PIXIT.CANBEMADEBUSY", False)`), found by scanning the script. The type is inferred from the default value. These are not `test_parameters` keys themselves: pass them through the typed SDK arguments of `test_parameters`, according to the type (e.g. `"bool-arg": "PIXIT.CANBEMADEBUSY:true"`, `"int-arg": "PIXIT.X:5"`, `"string-arg"`, `"float-arg"`, `"json-arg"`, `"hex-arg"`).
++
+NOTE: For Python tests the list is best effort. The SDK does not declare the parameters of a test, so keys built dynamically, or read in code outside the test class and the classes it inherits from, are not listed. The test script and its header comments remain the reference.
+
 
 ==== Thread Pairing Mode (using Border Agent)
 .. Input the DUT configuration details like discriminator: "3840", setup_code:"20202021", and *pairing_mode as "thread-meshcop"*.
