@@ -3349,7 +3349,14 @@ To download the logs of every test run execution of a project at once, use `th-c
 ----
 # Stop current test execution
 th-cli abort-testing
+
+# Stop current test execution and wait until the Test Harness is ready for the next run
+th-cli abort-testing --confirmation
 ----
+
+The abort request is asynchronous: `th-cli abort-testing` returns as soon as the Test Harness accepts the request, while the test run is still being stopped. Starting a new run immediately can fail with `Test runner is not IDLE`.
+
+With `--confirmation`, the command waits until the test runner status is `IDLE` and then confirms that the abort completed and the Test Harness is ready for the next test run. If the status is not `IDLE` within 60 seconds, the command exits with an error; check the status with `th-cli test-runner-status`. Use this option in scripts that start a new test run right after aborting.
 
 === Advanced Features
 
